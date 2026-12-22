@@ -40,7 +40,9 @@ MAIN_RULE_IGNORES = {
     "DEP003": ["torch"],
     # Ignore Langhchain since the requirements check will still fail even if it's conditionally imported for certain features.
     "DEP001": ["torch"],
-    "DEP002": ["psycopg2-binary"],
+    # type_infer is pinned for the compatibility of mindsdb-evaluator's transitive dependency, but it is only
+    # imported from handlers, so it doesn't show up in the core codebase scan.
+    "DEP002": ["psycopg2-binary", "type_infer"],
 }
 
 # THe following packages need exceptions because they are optional deps of some other packages. e.g. langchain CAN use openai
