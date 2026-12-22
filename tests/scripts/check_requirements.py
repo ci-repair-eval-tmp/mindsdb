@@ -40,7 +40,8 @@ MAIN_RULE_IGNORES = {
     "DEP003": ["torch"],
     # Ignore Langhchain since the requirements check will still fail even if it's conditionally imported for certain features.
     "DEP001": ["torch"],
-    "DEP002": ["psycopg2-binary"],
+    # type_infer is used by ML handlers, which are checked separately and excluded from the main codebase scan.
+    "DEP002": ["psycopg2-binary", "type_infer"],
 }
 
 # THe following packages need exceptions because they are optional deps of some other packages. e.g. langchain CAN use openai
